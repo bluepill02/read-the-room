@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.devvit/
+.env
+.env.*
+/.agents/
+/.aws/
+/.codex/
+/library-files/
+/scratch/
+/shared/

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "read-the-room",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "launch.html",
+        "height": "regular"
+      },
+      "game": {
+        "entry": "index.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "reddit": true,
+    "redis": true
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Post one round",
+        "description": "Publish today\u2019s round without changing the automatic schedule.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/once"
+      },
+      {
+        "label": "Start scheduled rounds",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/start"
+      },
+      {
+        "label": "Pause scheduled rounds",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/pause"
+      },
+      {
+        "label": "Read the Room stats",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/stats"
+      }
+    ]
+  },
+  "scheduler": {
+    "tasks": {
+      "daily": {
+        "endpoint": "/internal/daily",
+        "cron": "0 0 * * *"
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm run build"
+  },
+  "triggers": {
+    "onPostDelete": "/internal/post-delete"
+  },
+  "settings": {
+    "subreddit": {
+      "postFlair": {
+        "type": "string",
+        "label": "Daily post flair",
+        "helpText": "Optional. Enter the exact name or template ID of a post flair in this community."
+      },
+      "cadence": {
+        "type": "select",
+        "label": "Posting frequency",
+        "helpText": "Applies after a moderator starts scheduled rounds. All times UTC.",
+        "options": [
+          {
+            "label": "Every day",
+            "value": "daily"
+          },
+          {
+            "label": "Sundays only",
+            "value": "weekly"
+          }
+        ],
+        "defaultValue": "daily"
+      },
+      "theme": {
+        "type": "select",
+        "label": "Question deck",
+        "helpText": "Applies to future rounds. Existing posts keep their original question.",
+        "options": [
+          {
+            "label": "General conversation (60 questions)",
+            "value": "general"
+          },
+          {
+            "label": "Gaming (12 questions)",
+            "value": "gaming"
+          },
+          {
+            "label": "Books (12 questions)",
+            "value": "books"
+          },
+          {
+            "label": "Outdoors (12 questions)",
+            "value": "outdoors"
+          }
+        ],
+        "defaultValue": "general"
+      }
+    }
+  }
+}
